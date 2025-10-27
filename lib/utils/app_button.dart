@@ -29,7 +29,7 @@ class AppButton extends StatelessWidget {
     this.width,
     this.fontHeight,
     this.color,
-    this.radius = 30,
+    this.radius = 8,
     this.textColor,
     this.disabledTextColor,
     this.borderColor,
@@ -48,7 +48,7 @@ class AppButton extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 0),
       child: Container(
         key: buttonKey,
-        width: width ?? 327.w,
+        width: width ?? 358.w,
         height: hight ?? 40.h,
         decoration: BoxDecoration(
           color: color ?? AppColors.appColor,

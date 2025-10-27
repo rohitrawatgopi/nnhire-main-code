@@ -29,9 +29,7 @@ class HomeController extends GetxController {
   String? userJson;
 
   final List<String> urls = [
-    "https://nnhire.novanectar.in/candidate_dashboard",
-    "https://nnhire.novanectar.in/candidate_dashboard/Cand_job",
-    "https://nnhire.novanectar.in/candidate_dashboard/cand_myapplication",
+    "https://nnhire.novanectar.in/candidate_dashboard/dashboard",
   ];
 
   void loadHomeScreen() async {
@@ -71,11 +69,6 @@ class HomeController extends GetxController {
   }
 
   void changePage(int index) {
-    if (index == 3) {
-      state.value = HomeState.menuOpen;
-      return;
-    }
-
     currentIndex = index;
 
     if (isInjected) {

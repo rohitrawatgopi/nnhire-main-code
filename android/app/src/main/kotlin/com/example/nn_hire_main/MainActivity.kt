@@ -1,4 +1,4 @@
-package com.example.nn_hire_main
+package novanectar.com.nn_hire_main
 
 import io.flutter.embedding.android.FlutterActivity
 

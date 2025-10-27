@@ -19,7 +19,7 @@ class AuthController extends GetxController {
   var successMessage = ''.obs;
   var isConditionCheck = false.obs;
   var isPasswordHidden = true.obs;
-
+  var isConPasswordHidden = true.obs;
   // 🔹 Helper for showing snackbar
   void showSnack(String msg, {bool isError = true}) {
     Get.showSnackbar(
@@ -43,28 +43,24 @@ class AuthController extends GetxController {
     final confirmPassword = conPasswordController.text;
 
     // 🔹 Validations
-    if (!isConditionCheck.value) {
-      Get.snackbar(
-        "Terms and Conditions",
-        "Please accept the terms and conditions to proceed.",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-        duration: Duration(seconds: 3),
-      );
-      return;
-    }
+    // if (!isConditionCheck.value) {
+    //   Get.snackbar(
+    //     "Terms and Conditions",
+    //     "Please accept the terms and conditions to proceed.",
+    //     snackPosition: SnackPosition.BOTTOM,
+    //     backgroundColor: Colors.red,
+    //     colorText: Colors.white,
+    //     duration: Duration(seconds: 3),
+    //   );
+    //   return;
+    // }
 
     if (firstName.isEmpty) {
       errorMessage.value = "First name is required";
       showSnack(errorMessage.value);
       return;
     }
-    if (lastName.isEmpty) {
-      errorMessage.value = "Last name is required";
-      showSnack(errorMessage.value);
-      return;
-    }
+
     if (email.isEmpty) {
       errorMessage.value = "Email is required";
       showSnack(errorMessage.value);
@@ -92,7 +88,7 @@ class AuthController extends GetxController {
       return;
     }
     if (password != confirmPassword) {
-      errorMessage.value = "Passwords do not match";
+      errorMessage.value = "Password do not match";
       showSnack(errorMessage.value);
       return;
     }
@@ -164,7 +160,7 @@ class AuthController extends GetxController {
 
     try {
       final response = await AuthRepo.login(email: email, password: password);
-
+      print(response);
       if (response.success == true) {
         final token = response.token.toString();
         final userJson = jsonEncode(response.user);
@@ -182,7 +178,10 @@ class AuthController extends GetxController {
         errorMessage.value = response.message.toString();
         showSnack(errorMessage.value);
       }
+      print(response.message);
+      print(response.toString());
     } catch (e) {
+      print(e.toString());
       errorMessage.value = "An error occurred: ${e.toString()}";
       showSnack(errorMessage.value);
     } finally {
@@ -194,21 +193,25 @@ class AuthController extends GetxController {
     isPasswordHidden.value = !isPasswordHidden.value;
   }
 
+  void toggleCoPassword() {
+    isConPasswordHidden.value = !isConPasswordHidden.value;
+  }
+
   void clearMessages() {
     errorMessage.value = '';
     successMessage.value = '';
   }
 
-  @override
-  void onClose() {
-    emailController.dispose();
-    passwordController.dispose();
-    conPasswordController.dispose();
-    nameController.dispose();
-    lastNameController.dispose();
-    mobileController.dispose();
-    super.onClose();
-  }
+  // @override
+  // void onClose() {
+  //   emailController.dispose();
+  //   passwordController.dispose();
+  //   conPasswordController.dispose();
+  //   nameController.dispose();
+  //   lastNameController.dispose();
+  //   mobileController.dispose();
+  //   super.onClose();
+  // }
 
   void toogleConditon() {
     isConditionCheck.value = !isConditionCheck.value;

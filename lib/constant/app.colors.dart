@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   static Color blueLightColor = const Color.fromRGBO(198, 233, 255, 1);
   static Color buttonColor = const Color.fromRGBO(51, 51, 51, 1);
-  static Color appColor = const Color.fromRGBO(198, 233, 255, 1);
+  static Color appColor = const Color(0xFF1657E8);
   static Color LanguageContainer = const Color.fromARGB(147, 44, 60, 70);
   static Color red = Colors.red;
   static Color textColor = const Color.fromRGBO(0, 0, 0, 1);

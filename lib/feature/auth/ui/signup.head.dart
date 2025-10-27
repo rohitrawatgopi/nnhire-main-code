@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:nn_hire_main/utils/app_text.dart';
 
 class CustomSingupHead extends StatelessWidget {
@@ -7,26 +8,31 @@ class CustomSingupHead extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
+      height: 52.h,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppText(
-            title: "👋 sign up",
-            fontSize: 28.sp,
-            fontWeight: FontWeight.bold,
-            color: Colors.black87,
+            textAlign: TextAlign.center,
+            height: 1,
+            title: "Create your NNHire account",
+            letterSpacing: 0,
+            fontSize: 23.sp,
 
-            height: 1.3.sp,
+            fontWeight: FontWeight.w500,
+            color: Colors.black87,
           ),
+          Gap(5.h),
 
           AppText(
             fontWeight: FontWeight.w500,
-            title: "create Your Account ",
-            height: 1.3,
-            color: Colors.grey,
+            title: "Continue your journey toward your next opportunity",
+            height: 1.1,
+            color: Colors.black,
             fontSize: 14.sp,
+            letterSpacing: 0,
           ),
         ],
       ),

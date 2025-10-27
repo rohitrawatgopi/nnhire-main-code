@@ -66,7 +66,7 @@ class AppTextField extends StatelessWidget {
     this.hintText,
     this.onChanged,
     this.hintStyle,
-    this.bgColor = const Color.fromARGB(255, 216, 213, 213),
+    this.bgColor = Colors.white,
     this.prefixIcon,
     this.surfixIcon,
     this.leadingIcon,
@@ -89,7 +89,7 @@ class AppTextField extends StatelessWidget {
     this.surfixText,
     this.counterText,
     this.obscuringCharacter = '•',
-    this.borderRadius = 8,
+    this.borderRadius = 5,
     this.contentPadding = const EdgeInsets.symmetric(
       vertical: 14,
       horizontal: 12,
@@ -172,17 +172,15 @@ class AppTextField extends StatelessWidget {
         errorBorder: OutlineInputBorder(borderSide: BorderSide.none),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: borderColor ?? Color(0xFFD9D9D9)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: borderColor ?? Color(0xFFD9D9D9)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
-          borderSide: BorderSide(
-            color: borderColor ?? Color.fromARGB(255, 195, 196, 225),
-          ),
+          borderSide: BorderSide(color: borderColor ?? Color(0xFFD9D9D9)),
         ),
       ),
     );
